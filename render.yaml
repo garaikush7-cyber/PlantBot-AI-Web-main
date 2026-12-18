@@ -1,17 +1,11 @@
 services:
-  # Single Service: Backend + Frontend (One URL)
   - type: web
     name: plantbot
     runtime: docker
-    repo: https://github.com/garaikush7-cyber/PlantBot-AI-main
+    plan: free
+    repo: https://github.com/garaikush7-cyber/PlantBot-AI-Web-main
     branch: main
     dockerfilePath: ./Dockerfile
-    # Persistent disk so uploaded leaf images survive redeploys/restarts.
-    # NOTE: Render persistent disks require a paid (non-free) instance.
-    disk:
-      name: plantbot-uploads
-      mountPath: /app/uploads
-      sizeGB: 1
     envVars:
       - key: DATABASE_URL
         fromDatabase:
@@ -27,8 +21,6 @@ services:
         value: http://localhost:11434
       - key: OLLAMA_MODEL
         value: gemma3:1b
-      - key: UPLOADS_DIR
-        value: /app/uploads
       - key: GEMINI_API_KEY
         sync: false
       - key: SMTP_HOST
