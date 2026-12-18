@@ -1,0 +1,33 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python environments & caches
+venv/
+.venv/
+.venv*/
+backend/venv/
+backend/.venv/
+backend/.venv*/
+__pycache__/
+*.pyc
+*.pyo
+*.db
+
+# Node & build outputs
+frontend/node_modules/
+frontend/dist/
+node_modules/
+dist/
+
+# Uploads & OS/editor backups
+backend/uploads/
+*.bak
+*.backup
+*.dashboard-backup
+.DS_Store
+# Local Gmail OAuth setup files (never commit credentials or tokens)
+backend/gmail-oauth-client.json
+backend/token.json
+backend/gmail-token.json
